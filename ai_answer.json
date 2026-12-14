@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "anomaly": "Customers owe 34% more while sales grew 18%.",
+      "hypotheses": [
+        {
+          "name": "Stock was pushed to distributors before quarter end, then returned",
+          "adds_risk": true,
+          "likelihood": "Likely",
+          "for": ["E2"],
+          "against": [],
+          "check": "Match the distributors' returns to the original invoices."
+        },
+        {
+          "name": "Customers are struggling to pay",
+          "adds_risk": true,
+          "likelihood": "Neutral",
+          "for": [],
+          "against": [],
+          "check": "List the unpaid invoices by age and check receipts in the bank statements."
+        },
+        {
+          "name": "The industry now takes longer to pay",
+          "adds_risk": false,
+          "likelihood": "Likely",
+          "for": ["E1"],
+          "against": [],
+          "check": "Ask other cotton mills what payment terms they get."
+        },
+        {
+          "name": "Real growth, with newer sales not yet due",
+          "adds_risk": false,
+          "likelihood": "Unlikely",
+          "for": [],
+          "against": ["E2"],
+          "check": "Compare sales net of returns with goods actually dispatched."
+        }
+      ]
+    }
+  ],
+  "risk": {
+    "level": "elevated",
+    "reason": "Official records show a quarter-end jump followed by returns, and the only support for the harmless story is the owner's word."
+  }
+}
